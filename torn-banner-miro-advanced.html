@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Torn Banner Studios | Miro Enterprise Advanced</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050038;
+    --bg2: #0A0050;
+    --card: #0D0060;
+    --card2: #110070;
+    --border: #1E1880;
+    --text: #F0EEFF;
+    --text-dim: #9B95CC;
+    --yellow: #FFD02F;
+    --yellow-dim: #FFD02F18;
+    --green: #4ADE80;
+    --green-dim: #4ADE8018;
+    --purple-light: #C4B5FD;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.65; }
+  h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 36px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(5,0,56,0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); padding: 16px 0;
+  }
+  nav .inner { display: flex; align-items: center; gap: 14px; }
+  .miro-logo {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px;
+    color: var(--yellow); letter-spacing: -0.01em;
+  }
+  .nav-divider { width: 1px; height: 18px; background: var(--border); }
+  .nav-account { font-size: 13px; color: var(--text-dim); font-weight: 500; }
+  .advanced-badge {
+    margin-left: auto;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    background: var(--yellow); color: var(--bg); border-radius: 999px; padding: 5px 14px;
+  }
+
+  /* HERO */
+  .hero { padding: 80px 0 64px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, #FFD02F12 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--yellow); font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero-eyebrow span { width: 24px; height: 1px; background: var(--yellow); display: inline-block; }
+  .hero h1 {
+    font-size: 52px; font-weight: 700; line-height: 1.12; max-width: 820px;
+    margin-bottom: 24px; letter-spacing: -0.02em;
+  }
+  .hero h1 .highlight { color: var(--yellow); }
+  .hero-sub {
+    font-size: 17px; color: var(--text-dim); max-width: 620px; margin-bottom: 40px; line-height: 1.7;
+  }
+  .hero-tag-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-tag {
+    font-size: 12.5px; border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 16px; color: var(--text-dim);
+  }
+
+  /* POSITIONING SPLIT */
+  .positioning { padding: 64px 0; border-top: 1px solid var(--border); }
+  .pos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  .pos-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+  }
+  .pos-card.advanced { border-color: var(--yellow); background: var(--yellow-dim); }
+  .pos-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .pos-label.std { color: var(--text-dim); }
+  .pos-label.adv { color: var(--yellow); }
+  .pos-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+  .pos-card p { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
+  .pos-for { font-size: 13px; color: var(--text); font-style: italic; }
+  .pos-for strong { color: var(--yellow); font-style: normal; }
+
+  /* SECTION COMMON */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  .section-eyebrow {
+    font-size: 11.5px; color: var(--yellow); font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-title { font-size: 30px; font-weight: 600; max-width: 700px; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: var(--text-dim); max-width: 640px; margin-bottom: 44px; }
+
+  /* WORKSTREAMS */
+  .ws-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ws-card {
+    border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+    background: var(--card);
+  }
+  .ws-num {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--yellow-dim); color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; margin-bottom: 18px; font-family: 'Space Grotesk', sans-serif;
+  }
+  .ws-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .ws-card .ws-goal { font-size: 13px; color: var(--yellow); margin-bottom: 14px; font-weight: 500; }
+  .ws-card p { font-size: 14px; color: var(--text-dim); }
+
+  /* FEATURES GRID */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .feat-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    position: relative; transition: border-color 0.2s;
+  }
+  .feat-card:hover { border-color: var(--yellow); }
+  .feat-num {
+    font-size: 11px; color: var(--text-dim); font-weight: 700; letter-spacing: 0.04em;
+    margin-bottom: 10px; font-family: 'Space Grotesk', sans-serif;
+  }
+  .feat-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; line-height: 1.3; }
+  .feat-card p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .feat-tag {
+    display: inline-block; margin-top: 12px; font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; border-radius: 4px; padding: 3px 8px;
+  }
+  .feat-tag.arch { background: #1E3A5F; color: #60A5FA; }
+  .feat-tag.plan { background: #1A3A2A; color: var(--green); }
+  .feat-tag.int { background: #3A2A1A; color: #FBBF24; }
+  .feat-tag.dev { background: #2A1A3A; color: var(--purple-light); }
+
+  /* DARK SECTION */
+  .dark-section { background: var(--bg2); }
+
+  /* VALUE STORY */
+  .value-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .value-col h3 { font-size: 18px; margin-bottom: 20px; }
+  .value-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .value-list li { display: flex; gap: 12px; font-size: 14px; }
+  .value-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--yellow-dim); color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .value-list li span { color: var(--text-dim); }
+  .value-list li strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+  /* WHAT'S IN / OUT */
+  .inout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+  .inout-card { border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+  .inout-card.in { border-color: #22543D; background: #0D2E1F; }
+  .inout-card.out { border-color: #4A1B1B; background: #1F0D0D; }
+  .inout-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .inout-title.in { color: var(--green); }
+  .inout-title.out { color: #FC8181; }
+  .inout-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .inout-list li { display: flex; gap: 10px; font-size: 13.5px; align-items: flex-start; }
+  .inout-list li::before { flex-shrink: 0; margin-top: 2px; font-weight: 700; }
+  .inout-card.in .inout-list li::before { content: "✓"; color: var(--green); }
+  .inout-card.out .inout-list li::before { content: "–"; color: #FC8181; }
+  .inout-card.out .inout-list li { color: var(--text-dim); }
+
+  /* TORN BANNER CALLOUT */
+  .studio-callout {
+    background: var(--card); border: 1px solid var(--yellow);
+    border-radius: 16px; padding: 36px; margin-top: 48px;
+    display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: center;
+  }
+  .studio-callout h3 { font-size: 22px; margin-bottom: 10px; }
+  .studio-callout p { font-size: 14px; color: var(--text-dim); }
+  .use-case-chips { display: flex; flex-direction: column; gap: 12px; }
+  .uc-chip {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .uc-chip-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--yellow-dim); color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0; font-family: 'Space Grotesk', sans-serif;
+  }
+  .uc-chip-title { font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+  .uc-chip-desc { font-size: 12px; color: var(--text-dim); }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    border-top: 1px solid var(--border); padding: 32px 0;
+    font-size: 13px; color: var(--text-dim); text-align: center;
+  }
+  .footer-note strong { color: var(--text); }
+
+  @media (max-width: 860px) {
+    .pos-grid, .ws-grid, .feat-grid, .value-cols, .inout-grid, .studio-callout { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap inner">
+    <div class="miro-logo">miro</div>
+    <div class="nav-divider"></div>
+    <div class="nav-account">Enterprise Advanced — Torn Banner Studios</div>
+    <div class="advanced-badge">Advanced License</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow"><span></span>Enterprise Advanced</div>
+    <h1>The layer of Miro built for<br>the teams who <span class="highlight">design, build,<br>and ship the product.</span></h1>
+    <p class="hero-sub">Enterprise Advanced keeps every core Miro capability your studio already uses and adds a focused set of tools for the engineers, producers, and leads who need more depth: technical architecture, structured planning hierarchies, live delivery tracking, and AI-connected code workflows.</p>
+    <div class="hero-tag-row">
+      <div class="hero-tag">Engineering</div>
+      <div class="hero-tag">Product & Production</div>
+      <div class="hero-tag">Technical Design</div>
+      <div class="hero-tag">Roadmaps & Delivery</div>
+      <div class="hero-tag">Architecture</div>
+    </div>
+  </div>
+</div>
+
+<!-- POSITIONING -->
+<div class="positioning">
+  <div class="wrap">
+    <div class="section-eyebrow">Standard vs Advanced</div>
+    <div class="section-title">Not a replacement. An upgrade for the right users.</div>
+    <p class="section-sub">Advanced is assigned only to the subset of your team who drive architecture and delivery. Everyone else stays on Standard. You don't migrate the whole org.</p>
+    <div class="pos-grid">
+      <div class="pos-card">
+        <div class="pos-label std">Enterprise Standard</div>
+        <h3>For everyone who needs to collaborate securely in Miro</h3>
+        <p>Full whiteboarding, diagramming, async workshops, real-time collaboration, templates, Jira and DevOps integrations, and all Enterprise security and admin controls. The foundation the whole studio shares.</p>
+        <div class="pos-for">Best for: <strong>designers, artists, marketing, all-hands planning, creative reviews</strong></div>
+      </div>
+      <div class="pos-card advanced">
+        <div class="pos-label adv">Enterprise Advanced ✦ This conversation</div>
+        <h3>For the subset of users who run technical design and delivery at scale</h3>
+        <p>Everything in Standard, plus advanced MCP capabilities for AI-connected development, AWS architecture and cost tooling, structured hierarchical planning in tables, and status workflows. Assigned only to the users who need it.</p>
+        <div class="pos-for">Best for: <strong>engineers, producers, technical leads, product managers, architects</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSTREAMS -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">Two Workstreams</div>
+    <div class="section-title">Where Advanced adds depth</div>
+    <p class="section-sub">Advanced capabilities organize into two areas. Some users need one. Senior engineers and leads may need both.</p>
+    <div class="ws-grid">
+      <div class="ws-card">
+        <div class="ws-num">01</div>
+        <h3>Technical Design &amp; Specs</h3>
+        <div class="ws-goal">Goal: from architecture idea to validated design to AI-assisted code with less rework</div>
+        <p>Gives engineering teams a workspace where architecture, specs, and code context live together. Advanced MCP capabilities let AI tools read the full board context, not just isolated prompts. AWS CloudView and the Cost Calculator bring infrastructure decisions and cost tradeoffs into the same canvas where the design is being made. Connects directly to GitHub Copilot, Cursor, Claude Code, and other code-gen tools so engineers move from visual design to implementation without re-entering context.</p>
+      </div>
+      <div class="ws-card">
+        <div class="ws-num">02</div>
+        <h3>Goals, Roadmaps, and Delivery</h3>
+        <div class="ws-goal">Goal: a live, structured view from company goals to sprint execution, without a heavyweight PM tool</div>
+        <p>Adds hierarchical structure to Miro's Tables and Timelines — Tree View, nesting, and cross-table relations — so producers and PMs can track from milestone to feature to task in one place, with parent/child relationships that stay in sync. Status workflows bring a lightweight delivery layer into Miro that mirrors the system of record without replacing it. Designed for studios where production milestones, release trains, and multi-team dependencies need to be readable by stakeholders who don't live in Jira.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL 12 FEATURES -->
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-eyebrow">Advanced-Only Features</div>
+    <div class="section-title">What Advanced unlocks</div>
+    <p class="section-sub">These 12 capabilities are available on Enterprise Advanced and are not included in Enterprise Standard by default.</p>
+    <div class="feat-grid">
+
+      <div class="feat-card">
+        <div class="feat-num">01</div>
+        <h4>Cross-Table Relationships</h4>
+        <p>Connect records across tables so data stays in sync automatically — drag a table into a table to create a live relationship. Link a goals table to a roadmap table to a risks table and changes propagate without manual updates.</p>
+        <div class="feat-tag plan">Planning</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">02</div>
+        <h4>TreeView Visualization</h4>
+        <p>Visualize parent/child hierarchies in tables as a cascading tree — from company goals all the way through execution. Collapse and expand levels to move between executive overview and granular task detail without changing tools.</p>
+        <div class="feat-tag plan">Planning</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">03</div>
+        <h4>Approval and Status Workflows</h4>
+        <p>Define statuses on boards and build workflows that standardize how work moves from idea through in-progress to shipped. Gives PMs and producers a lightweight workflow layer in Miro that mirrors — but doesn't replace — their system of record.</p>
+        <div class="feat-tag plan">Planning</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">04</div>
+        <h4>Dashboards Layout</h4>
+        <p>Organize and present key content across a space in a structured dashboard view. Gives leads and stakeholders a live, curated view of what matters across multiple boards and projects without navigating each one individually.</p>
+        <div class="feat-tag plan">Planning</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">05</div>
+        <h4>AI CodeGen Integration via MCP</h4>
+        <p>Connects Miro directly into GitHub Copilot, Cursor, Claude Code, and other AI code-gen platforms. AI reads the full board context — architecture, specs, and constraints — so engineers get more accurate generation output and move from design to implementation without re-entering context manually.</p>
+        <div class="feat-tag dev">AI + Dev</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">06</div>
+        <h4>Nesting of Records in Tables and Timelines</h4>
+        <p>Nest records inside tables and timelines to show multi-level hierarchies — production milestones, release trains, OKR trees, feature-to-epic-to-initiative rollups. Makes complex plans readable for stakeholders who don't live in DevOps tools every day.</p>
+        <div class="feat-tag plan">Planning</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">07</div>
+        <h4>AWS CloudView</h4>
+        <p>Visualize AWS infrastructure directly on the Miro board using native cloud shapes and views. Architecture diagrams are built from your actual cloud structure — not drawn from scratch — and live in the same workspace as the decisions being made around them.</p>
+        <div class="feat-tag arch">Architecture</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">08</div>
+        <h4>Product Planning Apps</h4>
+        <p>Program board, Estimates, and Dependencies — structured planning tools purpose-built for product and engineering workflows. Gives teams a live delivery surface in Miro that keeps the program board and dependency map in the same place as architecture and design work.</p>
+        <div class="feat-tag plan">Planning</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">09</div>
+        <h4>Mermaid &amp; PlantUML</h4>
+        <p>Generate diagrams from code directly in Miro using Mermaid and PlantUML syntax. Engineers write diagram-as-code; Miro renders it live on the canvas. Keeps architecture and sequence diagrams version-controllable and connected to the workspace, not stored as static exports.</p>
+        <div class="feat-tag dev">Dev Tooling</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">10</div>
+        <h4>Code Block</h4>
+        <p>Embed syntax-highlighted code directly on Miro boards. Keeps implementation snippets, pseudocode, and specs in the same canvas as the architecture they describe — no context switch to a doc or a separate file to see what the code is actually doing.</p>
+        <div class="feat-tag dev">Dev Tooling</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">11</div>
+        <h4>AWS Infra Cost Calculator</h4>
+        <p>Simulate AWS service costs from inside Miro diagrams. Architecture decisions are made with cost impact visible in real time — not discovered after the design is locked. Ideal for platform and infra teams who want cost tradeoffs in the same room as the architecture conversation.</p>
+        <div class="feat-tag arch">Architecture</div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-num">12</div>
+        <h4>Bi-directional Ticketing Integrations</h4>
+        <p>Direct, structured two-way sync with Jira, Azure DevOps, GitHub, Linear, Rally, Asana, ClickUp, and Trello — including custom fields. Create, update, and track tickets from inside Miro boards without leaving the planning surface. Existing Starter-level access is grandfathered.</p>
+        <div class="feat-tag int">Integrations</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STORY + TORN BANNER CALLOUT -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">Why it matters</div>
+    <div class="section-title">The value case for EPD teams</div>
+    <p class="section-sub">Advanced closes the gap between where planning and architecture happen and where code actually gets written.</p>
+    <div class="value-cols">
+      <div>
+        <h3>Technical Design &amp; Specs</h3>
+        <ul class="value-list">
+          <li>
+            <div class="value-icon">↓</div>
+            <div><strong>Fewer handoff loops</strong><span>Architecture, specs, and delivery tickets live on the same canvas. Engineers don't re-enter context from a separate whiteboard to a doc to a ticket.</span></div>
+          </li>
+          <li>
+            <div class="value-icon">→</div>
+            <div><strong>AI that works from real context</strong><span>MCP lets AI code-gen tools read the full board — architecture diagrams, constraints, spec notes — not just the isolated prompt. More accurate generation, less rework.</span></div>
+          </li>
+          <li>
+            <div class="value-icon">$</div>
+            <div><strong>Cost-aware architecture</strong><span>AWS cost estimates live inside the diagram. Infra tradeoffs are visible when decisions are being made, not after the design is locked and the bill arrives.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h3>Goals, Roadmaps &amp; Delivery</h3>
+        <ul class="value-list">
+          <li>
+            <div class="value-icon">↓</div>
+            <div><strong>Plans stakeholders can actually read</strong><span>TreeView and nesting turn flat tables into visual hierarchies — from OKRs to release milestones to individual tasks — that anyone can navigate without living in Jira.</span></div>
+          </li>
+          <li>
+            <div class="value-icon">→</div>
+            <div><strong>Cross-team dependencies that stay in sync</strong><span>Cross-table relations connect goals to roadmaps to risks automatically. One update propagates; no one is manually reconciling three different views.</span></div>
+          </li>
+          <li>
+            <div class="value-icon">✓</div>
+            <div><strong>Lightweight workflow without a heavyweight tool</strong><span>Status workflows add a delivery layer in Miro that mirrors the system of record without replacing it — right-sized for studios that don't want to force every stakeholder into DevOps tooling.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="studio-callout">
+      <div>
+        <h3>For a studio like Torn Banner</h3>
+        <p style="font-size:14px; color:var(--text-dim);">A multi-discipline team shipping multi-platform titles — engineers, producers, designers, and leads working across concurrent projects. Advanced gives the technical and production roles a structured layer that keeps game milestones, architecture, and delivery visible to everyone without forcing non-technical stakeholders into DevOps tools.</p>
+      </div>
+      <div class="use-case-chips">
+        <div class="uc-chip">
+          <div class="uc-chip-icon">P</div>
+          <div>
+            <div class="uc-chip-title">Producers tracking game milestones</div>
+            <div class="uc-chip-desc">TreeView and nesting map production milestones → features → tasks in a hierarchy that collapses for leadership reviews and expands for sprint-level detail.</div>
+          </div>
+        </div>
+        <div class="uc-chip">
+          <div class="uc-chip-icon">E</div>
+          <div>
+            <div class="uc-chip-title">Engineers connecting design to code</div>
+            <div class="uc-chip-desc">MCP integration with GitHub Copilot, Cursor, or Claude Code means architects move from a Miro board directly into AI-assisted implementation — no re-entry of context.</div>
+          </div>
+        </div>
+        <div class="uc-chip">
+          <div class="uc-chip-icon">L</div>
+          <div>
+            <div class="uc-chip-title">Leads with cross-team visibility</div>
+            <div class="uc-chip-desc">Cross-table relations and Dashboards give technical leads a live view of where initiatives sit against goals and release timelines across all teams.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S IN / OUT -->
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-eyebrow">Scope</div>
+    <div class="section-title">What Advanced includes — and what it doesn't</div>
+    <p class="section-sub">Advanced is an upgrade layer, not a bundle of every Miro add-on. This matters for scoping the right deal.</p>
+    <div class="inout-grid">
+      <div class="inout-card in">
+        <div class="inout-title in">Included in Enterprise Advanced</div>
+        <ul class="inout-list">
+          <li>All core Miro features and Enterprise security/admin controls</li>
+          <li>Advanced MCP capabilities (full-board AI context, CodeGen integrations)</li>
+          <li>AWS CloudView + Cost Calculator</li>
+          <li>Advanced Tables: TreeView, nesting, cross-table relations</li>
+          <li>Status workflows on boards</li>
+          <li>Mermaid and PlantUML diagram-as-code</li>
+          <li>Code blocks on boards</li>
+          <li>Product Planning Apps (Program board, Estimates, Dependencies)</li>
+          <li>Dashboards Layout</li>
+          <li>Bi-directional ticketing integrations (Jira, Azure DevOps, GitHub, Linear, and more)</li>
+        </ul>
+      </div>
+      <div class="inout-card out">
+        <div class="inout-title out">Not included in Advanced (separate SKUs)</div>
+        <ul class="inout-list">
+          <li>AI Workflows (Sidekicks &amp; Flows) — separate premium add-on</li>
+          <li>Prototypes — separate premium add-on</li>
+          <li>Engage (live workshop facilitation) — separate premium add-on</li>
+          <li>Portfolios — separate premium add-on</li>
+          <li>Insights — separate premium add-on</li>
+          <li>Enterprise Guard — separate premium add-on</li>
+        </ul>
+        <p style="font-size:12.5px; color:var(--text-dim); margin-top:16px; padding-top:14px; border-top:1px solid #4A1B1B;">Advanced is an intentionally scoped license for EPD-grade planning and technical design. The additional products above attach separately for teams that need them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">
+  <div class="wrap">
+    <strong>Enterprise Advanced</strong> — assign to the engineers, producers, and leads who drive architecture and delivery. Standard licenses remain unchanged for the rest of the org.
+  </div>
+</div>
+
+</body>
+</html>
